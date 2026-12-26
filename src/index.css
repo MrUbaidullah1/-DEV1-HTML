@@ -1,0 +1,173 @@
+@import "tailwindcss";
+
+@theme {
+  --color-sky-400: var(--primary-accent-400);
+  --color-sky-500: var(--primary-accent-500);
+}
+
+:root {
+  --primary-accent-400: #38bdf8;
+  --primary-accent-500: #0ea5e9;
+  --primary-accent-rgb: 56, 189, 248;
+}
+
+/* Custom Accent overrides */
+[data-accent-color="green"] {
+  --primary-accent-400: #34d399; /* emerald 400 */
+  --primary-accent-500: #10b981; /* emerald 500 */
+  --primary-accent-rgb: 16, 185, 129;
+}
+
+[data-accent-color="purple"] {
+  --primary-accent-400: #c084fc; /* purple 400 */
+  --primary-accent-500: #a855f7; /* purple 500 */
+  --primary-accent-rgb: 168, 85, 247;
+}
+
+[data-accent-color="red"] {
+  --primary-accent-400: #f87171; /* red 400 */
+  --primary-accent-500: #ef4444; /* red 500 */
+  --primary-accent-rgb: 239, 68, 68;
+}
+
+[data-accent-color="sky"] {
+  --primary-accent-400: #38bdf8;
+  --primary-accent-500: #0ea5e9;
+  --primary-accent-rgb: 56, 189, 248;
+}
+
+/* Redefine specific hardcoded text and bgcolor classes */
+
+/* Text color overrides */
+[data-accent-color="green"] .text-\[\#38BDF8\] {
+  color: #10b981 !important;
+}
+[data-accent-color="purple"] .text-\[\#38BDF8\] {
+  color: #a855f7 !important;
+}
+[data-accent-color="red"] .text-\[\#38BDF8\] {
+  color: #ef4444 !important;
+}
+
+/* Background overrides */
+[data-accent-color="green"] .bg-\[\#38BDF8\]\/10,
+[data-accent-color="green"] .bg-sky-500\/10 {
+  background-color: rgba(16, 185, 129, 0.1) !important;
+}
+[data-accent-color="green"] .bg-\[\#38BDF8\]\/15,
+[data-accent-color="green"] .bg-sky-500\/15 {
+  background-color: rgba(16, 185, 129, 0.15) !important;
+}
+[data-accent-color="green"] .bg-\[\#38BDF8\],
+[data-accent-color="green"] .bg-sky-500 {
+  background-color: #10b981 !important;
+}
+
+[data-accent-color="purple"] .bg-\[\#38BDF8\]\/10,
+[data-accent-color="purple"] .bg-sky-500\/10 {
+  background-color: rgba(168, 85, 247, 0.1) !important;
+}
+[data-accent-color="purple"] .bg-\[\#38BDF8\]\/15,
+[data-accent-color="purple"] .bg-sky-500\/15 {
+  background-color: rgba(168, 85, 247, 0.15) !important;
+}
+[data-accent-color="purple"] .bg-\[\#38BDF8\],
+[data-accent-color="purple"] .bg-sky-500 {
+  background-color: #a855f7 !important;
+}
+
+[data-accent-color="red"] .bg-\[\#38BDF8\]\/10,
+[data-accent-color="red"] .bg-sky-500\/10 {
+  background-color: rgba(239, 68, 68, 0.1) !important;
+}
+[data-accent-color="red"] .bg-\[\#38BDF8\]\/15,
+[data-accent-color="red"] .bg-sky-500\/15 {
+  background-color: rgba(239, 68, 68, 0.15) !important;
+}
+[data-accent-color="red"] .bg-\[\#38BDF8\],
+[data-accent-color="red"] .bg-sky-500 {
+  background-color: #ef4444 !important;
+}
+
+/* Border overrides */
+[data-accent-color="green"] .border-\[\#38BDF8\],
+[data-accent-color="green"] .border-sky-500 {
+  border-color: #10b981 !important;
+}
+[data-accent-color="green"] .border-\[\#38BDF8\]\/20,
+[data-accent-color="green"] .border-sky-500\/20 {
+  border-color: rgba(16, 185, 129, 0.2) !important;
+}
+[data-accent-color="green"] .border-\[\#38BDF8\]\/30,
+[data-accent-color="green"] .border-sky-500\/30 {
+  border-color: rgba(16, 185, 129, 0.3) !important;
+}
+[data-accent-color="green"] .border-\[\#38BDF8\]\/40 {
+  border-color: rgba(16, 185, 129, 0.4) !important;
+}
+
+[data-accent-color="purple"] .border-\[\#38BDF8\],
+[data-accent-color="purple"] .border-sky-500 {
+  border-color: #a855f7 !important;
+}
+[data-accent-color="purple"] .border-\[\#38BDF8\]\/20,
+[data-accent-color="purple"] .border-sky-500\/20 {
+  border-color: rgba(168, 85, 247, 0.2) !important;
+}
+[data-accent-color="purple"] .border-\[\#38BDF8\]\/30,
+[data-accent-color="purple"] .border-sky-500\/30 {
+  border-color: rgba(168, 85, 247, 0.3) !important;
+}
+[data-accent-color="purple"] .border-\[\#38BDF8\]\/40 {
+  border-color: rgba(168, 85, 247, 0.4) !important;
+}
+
+[data-accent-color="red"] .border-\[\#38BDF8\],
+[data-accent-color="red"] .border-sky-500 {
+  border-color: #ef4444 !important;
+}
+[data-accent-color="red"] .border-\[\#38BDF8\]\/20,
+[data-accent-color="red"] .border-sky-500\/20 {
+  border-color: rgba(239, 68, 68, 0.2) !important;
+}
+[data-accent-color="red"] .border-\[\#38BDF8\]\/30,
+[data-accent-color="red"] .border-sky-500\/30 {
+  border-color: rgba(239, 68, 68, 0.3) !important;
+}
+[data-accent-color="red"] .border-\[\#38BDF8\]\/40 {
+  border-color: rgba(239, 68, 68, 0.4) !important;
+}
+
+/* Gradients Overrides */
+[data-accent-color="green"] .from-\[\#00BFFF\] {
+  --tw-gradient-from: #34d399 !important;
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, rgba(52, 211, 153, 0)) !important;
+}
+[data-accent-color="green"] .to-\[\#38BDF8\] {
+  --tw-gradient-to: #10b981 !important;
+}
+[data-accent-color="purple"] .from-\[\#00BFFF\] {
+  --tw-gradient-from: #c084fc !important;
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, rgba(192, 132, 252, 0)) !important;
+}
+[data-accent-color="purple"] .to-\[\#38BDF8\] {
+  --tw-gradient-to: #a855f7 !important;
+}
+[data-accent-color="red"] .from-\[\#00BFFF\] {
+  --tw-gradient-from: #f87171 !important;
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, rgba(248, 113, 113, 0)) !important;
+}
+[data-accent-color="red"] .to-\[\#38BDF8\] {
+  --tw-gradient-to: #ef4444 !important;
+}
+
+/* Text & Border glows */
+[data-accent-color="green"] .shadow-sky-500\/5 {
+  box-shadow: 0 4px 6px -1px rgba(16, 185, 129, 0.05) !important;
+}
+[data-accent-color="purple"] .shadow-sky-500\/5 {
+  box-shadow: 0 4px 6px -1px rgba(168, 85, 247, 0.05) !important;
+}
+[data-accent-color="red"] .shadow-sky-500\/5 {
+  box-shadow: 0 4px 6px -1px rgba(239, 68, 68, 0.05) !important;
+}

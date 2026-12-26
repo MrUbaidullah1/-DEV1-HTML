@@ -1,0 +1,6 @@
+{
+  "name": "Dev1 HTML",
+  "description": "Learn HTML step-by-step, anytime, anywhere. Interactive quizzes, Try-It playground editor, and bilingual translations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
