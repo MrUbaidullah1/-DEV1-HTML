@@ -59,23 +59,31 @@ export default function App() {
   const [activeTab, setActiveTabTab] = useState<'home' | 'learn' | 'playground' | 'achievements' | 'profile'>('home');
   const [isLeaderboardOpen, setIsLeaderboardOpen] = useState(false);
 
-  // Custom SPA route emulation mapping
-  const [currentPath, setCurrentPath] = useState<'/' | '/playground' | '/sandbox'>(() => {
-    const p = window.location.pathname;
+  // Custom SPA route emulation mapping (base-path safe for GitHub Pages)
+  const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+  const getRouteFromLocation = (): '/' | '/playground' | '/sandbox' => {
+    const rawPath = window.location.pathname;
+    const p = basePath && rawPath.startsWith(basePath)
+      ? rawPath.slice(basePath.length) || '/'
+      : rawPath;
     const h = window.location.hash;
-    if (p === '/sandbox' || h === '#sandbox' || h === '#/sandbox') {
+    if (p === '/sandbox' || p === '/sandbox/' || h === '#sandbox' || h === '#/sandbox') {
       return '/sandbox';
     }
-    if (p === '/playground' || h === '#playground' || h === '#/playground') {
+    if (p === '/playground' || p === '/playground/' || h === '#playground' || h === '#/playground') {
       return '/playground';
     }
     return '/';
-  });
+  };
+
+  const [currentPath, setCurrentPath] = useState<'/' | '/playground' | '/sandbox'>(getRouteFromLocation);
 
   const navigateTo = (path: '/' | '/playground' | '/sandbox') => {
     setCurrentPath(path);
-    window.history.pushState(null, '', path);
-    window.location.hash = path === '/sandbox' ? 'sandbox' : path === '/playground' ? 'playground' : '';
+    const hash = path === '/sandbox' ? '#sandbox' : path === '/playground' ? '#playground' : '';
+    const targetUrl = `${basePath || ''}/${hash}`;
+    window.history.pushState(null, '', targetUrl);
     if (path === '/playground') {
       setActiveTabTab('playground');
     }
@@ -83,11 +91,11 @@ export default function App() {
 
   useEffect(() => {
     const handleLocationChange = () => {
-      const p = window.location.pathname;
+      const route = getRouteFromLocation();
       const h = window.location.hash;
-      if (p === '/sandbox' || h === '#sandbox' || h === '#/sandbox') {
+      if (route === '/sandbox') {
         setCurrentPath('/sandbox');
-      } else if (p === '/playground' || h === '#playground' || h === '#/playground') {
+      } else if (route === '/playground') {
         setCurrentPath('/playground');
         setActiveTabTab('playground');
       } else {

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dev1 HTML</title>
+    <script>
+      (function () {
+        var repoBase = '/-DEV1-HTML/';
+        var pathname = window.location.pathname;
+        var relative = pathname.indexOf(repoBase) === 0
+          ? pathname.slice(repoBase.length).replace(/^\/+|\/+$/g, '')
+          : '';
+        var hash = relative ? '#/' + relative : window.location.hash;
+        window.location.replace(
+          window.location.origin + repoBase + window.location.search + hash
+        );
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>

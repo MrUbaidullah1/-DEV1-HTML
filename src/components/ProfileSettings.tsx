@@ -7,6 +7,7 @@ import { ACHIEVEMENTS } from '../data/achievements';
 import { LESSONS } from '../data/lessons';
 import { jsPDF } from 'jspdf';
 import BrandLogo from './BrandLogo';
+import ubaidutechAboutImg from '../assets/images/ubaidutech_about_1781448567614.jpg';
 
 interface ProfileSettingsProps {
   progress: UserProgress;
@@ -830,7 +831,7 @@ export default function ProfileSettings({
             {/* Beautiful corporate workspace portrait image representation */}
             <div className="relative group shrink-0 overflow-hidden rounded-2xl border border-white/10 shadow-lg w-28 h-28 sm:w-32 sm:h-32 shadow-sky-500/5">
               <img
-                src="/src/assets/images/ubaidutech_about_1781448567614.jpg"
+                src={ubaidutechAboutImg}
                 alt="Ubaidutech Founder Workspace"
                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                 referrerPolicy="no-referrer"
